@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Checkbox from '../components/Checkbox';
+import axios from 'axios';
+import { useHistory } from 'react-router-dom';
 
 const malzemelerList = [
   'Pepperoni',
@@ -48,6 +50,10 @@ export default function OrderFormPage() {
 
   const [isValid, setIsValid] = useState(false);
 
+  const [apiError, setApiError] = useState('');
+
+  const history = useHistory();
+
   const validate = (name, value) => {
     if (name === 'isim' && value.trim().length < 3) return errorMessages.isim;
     if (name === 'boyut' && !value) return errorMessages.boyut;
@@ -70,7 +76,7 @@ export default function OrderFormPage() {
 
   const handleChange = (event) => {
     const { name, value } = event.target;
-    console.log(`${name}: ${value}`);
+    //console.log(`${name}: ${value}`);
     setForm({ ...form, [name]: value });
     setErrors({
       ...errors,
@@ -81,16 +87,16 @@ export default function OrderFormPage() {
   const handleCheckbox = (event) => {
     const { value, checked } = event.target;
 
-    console.log(`${value}: ${checked}`);
+    //console.log(`${value}: ${checked}`);
 
     let guncelMalzemeler;
 
     if (checked) {
       guncelMalzemeler = [...form.malzemeler, value];
-      console.log('Yeni malzemeler listesi:', guncelMalzemeler);
+      //console.log('Yeni malzemeler listesi:', guncelMalzemeler);
     } else {
       guncelMalzemeler = form.malzemeler.filter((item) => item !== value);
-      console.log('Yeni malzemeler listesi:', guncelMalzemeler);
+      //console.log('Yeni malzemeler listesi:', guncelMalzemeler);
     }
     setForm({ ...form, malzemeler: guncelMalzemeler });
     setErrors({
@@ -103,8 +109,27 @@ export default function OrderFormPage() {
     event.preventDefault();
     console.log('Form submit:', form);
     if (!isValid) return;
-    setForm(initialFormValue);
-    setErrors(initialErrors);
+
+    setApiError('');
+
+    axios
+      .post('https://reqres.in/api/pizza', form, {
+        headers: {
+          'x-api-key': 'reqres-free-v1',
+        },
+      })
+      .then((response) => {
+        console.log('POST response:', response.data);
+        setForm(initialFormValue);
+        setErrors(initialErrors);
+        history.push('/success'); // Başarılıysa yönlendir
+      })
+      .catch((err) => {
+        console.error('API error:', err);
+        setApiError(
+          'Sipariş gönderilirken bir hata oluştu. Lütfen tekrar deneyin.'
+        );
+      });
   };
 
   return (
@@ -191,6 +216,8 @@ export default function OrderFormPage() {
         <button type="submit" disabled={!isValid}>
           Sipariş Ver
         </button>
+
+        {apiError && <p style={{ color: 'red' }}>{apiError}</p>}
       </form>
     </div>
   );
