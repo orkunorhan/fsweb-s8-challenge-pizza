@@ -147,112 +147,98 @@ export default function OrderFormPage(props) {
 
   return (
     <div className="order-page">
-      <header className="header">
-        <div className="header__hero">
-          <img
-            src="/images/iteration-1-images/logo.svg"
-            alt="Teknolojik Yemekler"
-            className="header__logo"
-          />
-          <nav className="header__nav">
-            <Link to="/">Anasayfa</Link>
-            <span> - </span>
-            <Link to="/order" className="header__nav-active">
-              Sipariş Oluştur
-            </Link>
-          </nav>
-        </div>
-      </header>
+      <div className="upper-section">
+        <header className="header">
+          <div className="header__hero">
+            <img src="/images/iteration-1-images/logo.svg" alt="Logo" className="header__logo" />
+          </div>
+        </header>
 
-      <main className="order-content">
-        <div className="order-content__inner">
+        <div className="banner-container">
+          <img src="/images/iteration-2-images/pictures/form-banner.png" alt="Banner" className="banner-img" />
+        </div>
+
+        <div className="content-container">
+          <nav className="header__nav">
+            <Link to="/">Anasayfa</Link> - <Link to="/order" className="header__nav-active">Sipariş Oluştur</Link>
+          </nav>
+
           <section className="pizza-info">
             <h2 className="pizza-info__title">Position Absolute Acı Pizza</h2>
             <div className="pizza-info__row">
               <span className="pizza-info__price">85.50₺</span>
-              <div className="pizza-info__rating">
-                <span>4.9</span>
-                <span>(200)</span>
-              </div>
+              <div className="pizza-info__rating"><span>4.9</span><span>(200)</span></div>
             </div>
             <p className="pizza-info__desc">
-              Frontent Dev olarak hala position:absolute kullanıyorsan bu çok
+              Frontend Dev olarak hala position:absolute kullanıyorsan bu çok
               acı pizza tam sana göre. Pizza, domates, peynir ve genellikle
               çeşitli diğer malzemelerle kaplanmış, daha sonra geleneksel olarak
               odun ateşinde bir fırında yüksek sıcaklıkta pişirilen, genellikle
               yuvarlak, düzleştirilmiş mayalı buğday bazlı hamurdan oluşan
-              İtalyan kökenli lezzetli bir yemektir. Küçük bir pizzaya bazen
-              pizzetta denir.
+              İtalyan kökenli lezzetli bir yemektir.
             </p>
           </section>
+        </div>
+      </div>
 
+      <div className="lower-section">
+        <div className="content-container">
           <form onSubmit={handleSubmit} className="order-form">
-            <div className="order-form__selection">
+
+            <section className="order-form__selection">
               <div className="order-form__group">
-                <h3 className="order-form__label">
-                  Boyut Seç <span className="required">*</span>
-                </h3>
-                {errors.boyut && <p style={{ color: 'red' }}>{errors.boyut}</p>}
+                <h3 className="order-form__label">Boyut Seç <span className="required">*</span></h3>
+                {errors.boyut && <p className="error-message">{errors.boyut}</p>}
                 <div className="order-form__radio-list">
-                  {['Küçük', 'Orta', 'Büyük'].map((boyutSecimi) => (
-                    <label key={boyutSecimi} className="order-form__radio-item">
-                      <input
-                        type="radio"
-                        name="boyut"
-                        value={boyutSecimi}
-                        checked={form.boyut === boyutSecimi}
-                        onChange={handleChange}
-                      />
-                      <span className="radio-custom">{boyutSecimi}</span>
+                  {['S', 'M', 'L'].map((boyutSecimi) => (
+                    <label key={boyutSecimi} className="container-radio">
+                      <input type="radio" name="boyut" value={boyutSecimi} checked={form.boyut === boyutSecimi} onChange={handleChange} />
+                      <span className="checkmark-radio">{boyutSecimi}</span>
                     </label>
                   ))}
                 </div>
+
               </div>
 
               <div className="order-form__group">
-                <h3 className="order-form__label">
-                  Hamur Seç <span className="required">*</span>
-                </h3>
-                {errors.hamur && <p style={{ color: 'red' }}>{errors.hamur}</p>}
-                <select name="hamur" onChange={handleChange} value={form.hamur}>
-                  <option value="">Hamur Kalınlığı</option>
+                <h3 className="order-form__label">Hamur Seç <span className="required">*</span></h3>
+                {errors.hamur && <p className="error-message">{errors.hamur}</p>}
+                <select name="hamur" className="order-form__select" onChange={handleChange} value={form.hamur}>
+                  <option value="" >Hamur Kalınlığı Seç</option>
                   <option value="ince">İnce</option>
                   <option value="kalın">Kalın</option>
                 </select>
-              </div>
-            </div>
 
-            <section className="order-form__section">
-              <h3 className="order-form__label">Ek Malzemeler</h3>
-              {errors.malzemeler && (
-                <p style={{ color: 'red' }}>{errors.malzemeler}</p>
-              )}
-              <p className="order-form__subtext">
-                En fazla 10 malzeme seçebilirsiniz. 5₺
-              </p>
-              <div className="order-form__grid">
-                {malzemelerList.map((malzeme) => (
-                  <Checkbox
-                    key={malzeme}
-                    label={malzeme}
-                    value={malzeme}
-                    checked={form.malzemeler.includes(malzeme)}
-                    onChange={handleCheckbox}
-                  />
-                ))}
               </div>
             </section>
 
             <section className="order-form__section">
+              <h3 className="order-form__label">Ek Malzemeler</h3>
+              {errors.malzemeler && <p className="error-message">{errors.malzemeler}</p>}
+              <p className="order-form__subtext">En fazla 10 malzeme seçebilirsiniz. 5₺</p>
+              <div className="order-form__grid">
+                {malzemelerList.map((malzeme) => (
+                  <label key={malzeme} className="container-checkbox">
+                    {malzeme}
+                    <input type="checkbox" value={malzeme} checked={form.malzemeler.includes(malzeme)} onChange={handleCheckbox} />
+                    <span className="checkmark-checkbox"></span>
+                  </label>
+                ))}
+              </div>
+
+            </section>
+
+            <section className="order-form__section">
               <h3 className="order-form__label">Ad Soyad</h3>
+              {errors.isim && <p className="error-message">{errors.isim}</p>}
               <input
                 name="isim"
-                className="order-form__input"
+                className={`order-form__input ${errors.isim ? 'input-error' : ''}`}
                 placeholder="Adınız Soyadınız"
                 value={form.isim}
                 onChange={handleChange}
               />
-              {errors.isim && <p style={{ color: 'red' }}>{errors.isim}</p>}
+
 
               <h3 className="order-form__label" style={{ marginTop: '20px' }}>
                 Sipariş Notu
@@ -270,16 +256,9 @@ export default function OrderFormPage(props) {
 
             <div className="order-form__footer">
               <div className="order-form__counter">
-                <button
-                  type="button"
-                  onClick={() => adet > 1 && setAdet(adet - 1)}
-                >
-                  -
-                </button>
+                <button type="button" onClick={() => adet > 1 && setAdet(adet - 1)}>-</button>
                 <div className="order-form__counter-value">{adet}</div>
-                <button type="button" onClick={() => setAdet(adet + 1)}>
-                  +
-                </button>
+                <button type="button" onClick={() => setAdet(adet + 1)}>+</button>
               </div>
 
               <div className="order-form__summary">
@@ -292,19 +271,14 @@ export default function OrderFormPage(props) {
                   <span>Toplam</span>
                   <span>{toplamFiyat.toFixed(2)}₺</span>
                 </div>
-                <button
-                  type="submit"
-                  className="order-form__submit"
-                  disabled={!isValid}
-                >
-                  SİPARİŞ VER
-                </button>
+                <button type="submit" className="order-form__submit" disabled={!isValid}>SİPARİŞ VER</button>
               </div>
             </div>
-            {apiError && <p className="error-msg">{apiError}</p>}
           </form>
         </div>
-      </main>
+      </div>
     </div>
   );
 }
+
+
