@@ -44,7 +44,8 @@ const initialErrors = {
   malzemeler: '',
 };
 
-export default function OrderFormPage() {
+export default function OrderFormPage(props) {
+  const { setOrderResponse } = props;
   const [form, setForm] = useState(initialFormValue);
   const [errors, setErrors] = useState(initialErrors);
   const [isValid, setIsValid] = useState(false);
@@ -115,8 +116,15 @@ export default function OrderFormPage() {
 
     setApiError('');
 
+    const orderData = {
+      ...form,
+      pizzaAdı: "Position Absolute Acı Pizza",
+      malzemeUcreti: (toplamMalzemeFiyati * adet),
+      toplamFiyat: toplamFiyat,
+    };
+
     axios
-      .post('https://reqres.in/api/pizza', form, {
+      .post('https://reqres.in/api/pizza', orderData, {
         //reqres-free-v1
         headers: {
           'x-api-key': 'reqres-free-v1',
@@ -126,6 +134,7 @@ export default function OrderFormPage() {
         console.log('POST response:', response.data);
         setForm(initialFormValue);
         setErrors(initialErrors);
+        setOrderResponse(response.data)
         history.push('/success');
       })
       .catch((error) => {

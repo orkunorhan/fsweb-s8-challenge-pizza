@@ -1,56 +1,50 @@
 import React from 'react';
+import './OrderSuccessPage.css';
 
-function OrderSuccessPage() {
-  const styles = {
-    header: {
-      position: 'relative',
-      width: '100vw',
-      height: '100vh',
-      overflow: 'hidden',
-      backgroundColor: '#CE2829',
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'flex-start',
-      margin: 0,
-      padding: 0,
-    },
-    header__hero: {
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      textAlign: 'center',
-      zIndex: 2,
-      marginTop: '4rem',
-    },
-    header__logo: {
-      width: '363px',
-      marginBottom: '15rem',
-    },
-    header__title: {
-      color: '#FFFFFF',
-      fontFamily: "'Roboto Condensed', sans-serif",
-      fontSize: '5.375rem',
-      fontWeight: '300',
-      lineHeight: '1.2',
-      letterSpacing: '1.5px',
-      margin: 0,
-      textTransform: 'uppercase',
-    },
-  };
+function OrderSuccessPage(props) {
+  const { orderResponse } = props;
+
+  if (!orderResponse) {
+    return (
+      <div className="success-container" style={{ justifyContent: 'center' }}>
+        <p style={{ fontFamily: "Barlow", fontSize: "2rem" }}>Sipariş bilgisi yükleniyor...</p>
+      </div>
+    );
+  }
 
   return (
-    <div style={styles.header}>
-      <div style={styles.header__hero}>
-        <img
-          src="/images/iteration-1-images/logo.svg"
-          alt="Teknolojik Yemekler"
-          style={styles.header__logo}
-        />
-        <h1 style={styles.header__title}>
-          TEBRİKLER!
-          <br />
-          SİPARİŞİNİZ ALINDI!
-        </h1>
+    <div className="success-container">
+      <img
+        src="/images/iteration-1-images/logo.svg"
+        alt="Teknolojik Yemekler"
+        className="success-logo"
+      />
+
+      <div className="success-hero">
+        <p className="success-slogan">lezzetin yolda</p>
+        <h1 className="success-main-title">SİPARİŞ ALINDI</h1>
+
+        <div className="success-divider"></div>
+
+        <div className="success-pizza-name">Position Absolute Acı Pizza</div>
+
+        <div className="success-box">
+          <div>Boyut: <strong className='success-box-text'>{orderResponse.boyut}</strong></div>
+          <div>Hamur: <strong className='success-box-text'>{orderResponse.hamur}</strong></div>
+          <div>Ek Malzemeler: <strong className='success-box-text'>{orderResponse.malzemeler?.join(', ')}</strong></div>
+        </div>
+
+        <div className="success-summary-card">
+          <h4 className="success-summary-title">Sipariş Toplamı</h4>
+          <div className="success-summary-row">
+            <span>Seçimler</span>
+            <span>{orderResponse.malzemeUcreti?.toFixed(2)}₺</span>
+          </div>
+          <div className="success-summary-total">
+            <span>Toplam</span>
+            <span>{orderResponse.toplamFiyat?.toFixed(2)}₺</span>
+          </div>
+        </div>
       </div>
     </div>
   );

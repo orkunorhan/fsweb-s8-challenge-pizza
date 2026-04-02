@@ -1,0 +1,107 @@
+.success-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #ce2829;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 3vh 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  color: #ffffff;
+  font-family: 'Barlow', sans-serif;
+}
+
+.success-logo {
+  width: 300px;
+  margin-top: 5vh;
+  margin-bottom: 9vh;
+}
+
+.success-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+.success-slogan {
+  font-family: 'Satisfy', cursive;
+  color: #fdc913;
+  font-size: 2rem;
+  margin: 0;
+}
+
+.success-main-title {
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: 4.4rem;
+  font-weight: 300;
+  line-height: 1.1;
+  margin: 0 0 2.5rem 0;
+  text-transform: uppercase;
+}
+
+.success-divider {
+  width: 650px;
+  max-width: 85%;
+  height: 0.5px;
+  background-color: #ffffff;
+  margin-bottom: 2.5rem;
+}
+
+.success-pizza-name {
+  font-family: 'Barlow', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.success-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  width: 25vh;
+  margin-bottom: 3rem;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.success-box-text {
+  font-family: 'Barlow', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.success-summary-card {
+  border: 1px solid #ffffff;
+  border-radius: 4px;
+  padding: 2.5rem 3rem;
+  width: 320px;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.success-summary-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin: 0 0 2.5rem 0;
+}
+
+.success-summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.success-summary-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.2rem;
+  font-weight: 700;
+}

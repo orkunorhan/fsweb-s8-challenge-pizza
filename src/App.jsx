@@ -4,8 +4,11 @@ import OrderFormPage from './pages/OrderFormPage';
 import OrderSuccessPage from './pages/OrderSuccessPage';
 
 import './App.css';
+import { useState } from 'react';
 
 function App() {
+  const [orderResponse, setOrderResponse] = useState("");
+
   return (
     <Router>
       <Switch>
@@ -13,10 +16,10 @@ function App() {
           <HomePage />
         </Route>
         <Route path="/order">
-          <OrderFormPage />
+          <OrderFormPage setOrderResponse={setOrderResponse} />
         </Route>
         <Route path="/success">
-          <OrderSuccessPage />
+          <OrderSuccessPage orderResponse={orderResponse} />
         </Route>
       </Switch>
     </Router>
