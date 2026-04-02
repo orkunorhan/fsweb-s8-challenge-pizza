@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import Checkbox from '../components/Checkbox';
 import axios from 'axios';
-import { useHistory } from 'react-router-dom';
+import { useHistory, Link } from 'react-router-dom';
+import './OrderFormPage.css';
 
 const malzemelerList = [
   'Pepperoni',
@@ -22,8 +23,8 @@ const malzemelerList = [
 
 const errorMessages = {
   isim: 'Lütfen isminizi en az 3 karakter olarak girin',
-  boyut: 'Boyut seçmelisiniz',
-  hamur: 'Hamur seçmelisiniz',
+  boyut: 'Pizza boyutu seçmelisiniz',
+  hamur: 'Hamur kalınlığı seçmelisiniz',
   malzemelerMin: 'En az 4 malzeme seçmelisiniz',
   malzemelerMax: 'En fazla 10 malzeme seçebilirsiniz',
 };
@@ -45,14 +46,16 @@ const initialErrors = {
 
 export default function OrderFormPage() {
   const [form, setForm] = useState(initialFormValue);
-
   const [errors, setErrors] = useState(initialErrors);
-
   const [isValid, setIsValid] = useState(false);
-
   const [apiError, setApiError] = useState('');
-
+  const [adet, setAdet] = useState(1);
   const history = useHistory();
+
+  const pizzaFiyat = 85.5;
+  const malzemeFiyat = 5;
+  const toplamMalzemeFiyati = form.malzemeler.length * malzemeFiyat;
+  const toplamFiyat = (pizzaFiyat + toplamMalzemeFiyati) * adet;
 
   const validate = (name, value) => {
     if (name === 'isim' && value.trim().length < 3) return errorMessages.isim;
@@ -66,11 +69,13 @@ export default function OrderFormPage() {
   };
 
   useEffect(() => {
-    const formValid =
-      !validate('isim', form.isim) &&
-      !validate('boyut', form.boyut) &&
-      !validate('hamur', form.hamur) &&
-      !validate('malzemeler', form.malzemeler);
+    const isimHata = validate('isim', form.isim);
+    const boyutHata = validate('boyut', form.boyut);
+    const hamurHata = validate('hamur', form.hamur);
+    const malzemelerHata = validate('malzemeler', form.malzemeler);
+
+    const formValid = !isimHata && !boyutHata && !hamurHata && !malzemelerHata;
+
     setIsValid(formValid);
   }, [form]);
 
@@ -86,17 +91,15 @@ export default function OrderFormPage() {
 
   const handleCheckbox = (event) => {
     const { value, checked } = event.target;
-
     //console.log(`${value}: ${checked}`);
-
     let guncelMalzemeler;
 
     if (checked) {
       guncelMalzemeler = [...form.malzemeler, value];
-      //console.log('Yeni malzemeler listesi:', guncelMalzemeler);
+      //console.log('Malzeme Listesi:', guncelMalzemeler);
     } else {
       guncelMalzemeler = form.malzemeler.filter((item) => item !== value);
-      //console.log('Yeni malzemeler listesi:', guncelMalzemeler);
+      //console.log('Malzeme Listesi:', guncelMalzemeler);
     }
     setForm({ ...form, malzemeler: guncelMalzemeler });
     setErrors({
@@ -107,7 +110,7 @@ export default function OrderFormPage() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log('Form submit:', form);
+    //console.log('Form submit:', form);
     if (!isValid) return;
 
     setApiError('');
@@ -122,10 +125,10 @@ export default function OrderFormPage() {
         console.log('POST response:', response.data);
         setForm(initialFormValue);
         setErrors(initialErrors);
-        history.push('/success'); // Başarılıysa yönlendir
+        history.push('/success');
       })
-      .catch((err) => {
-        console.error('API error:', err);
+      .catch((error) => {
+        console.error('API error:', error);
         setApiError(
           'Sipariş gönderilirken bir hata oluştu. Lütfen tekrar deneyin.'
         );
@@ -133,92 +136,165 @@ export default function OrderFormPage() {
   };
 
   return (
-    <div>
-      <h1>Sipariş Oluştur</h1>
-      <form onSubmit={handleSubmit}>
-        <h3>Boyut Seç *</h3>
-        {['küçük', 'orta', 'büyük'].map((item) => (
-          <label key={item} htmlFor={`boyut-${item}`}>
-            <input
-              type="radio"
-              id={`boyut-${item}`}
-              name="boyut"
-              value={item}
-              checked={form.boyut === item}
-              onChange={handleChange}
-            />
-            {item.charAt(0).toUpperCase() + item.slice(1)}
-          </label>
-        ))}
-        {errors.boyut && <p style={{ color: 'red' }}>{errors.boyut}</p>}
-
-        <h3>Hamur Seç *</h3>
-        <label htmlFor="hamur">
-          Hamur Kalınlığı:{' '}
-          <select
-            id="hamur"
-            name="hamur"
-            value={form.hamur}
-            onChange={handleChange}
-          >
-            <option value="">Seçiniz</option>
-            <option value="ince">İnce</option>
-            <option value="kalın">Kalın</option>
-          </select>
-        </label>
-        {errors.hamur && <p style={{ color: 'red' }}>{errors.hamur}</p>}
-
-        <h3>Ek Malzemeler</h3>
-        <p>En fazla 10 malzeme seçebilirsiniz. 5₺</p>
-        {errors.malzemeler && (
-          <p style={{ color: 'red' }}>{errors.malzemeler}</p>
-        )}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(3, 1fr)',
-            gap: '10px',
-          }}
-        >
-          {malzemelerList.map((malzeme) => (
-            <Checkbox
-              key={malzeme}
-              label={malzeme}
-              value={malzeme}
-              checked={form.malzemeler.includes(malzeme)}
-              onChange={handleCheckbox}
-            />
-          ))}
-        </div>
-
-        <h3>Ad Soyad</h3>
-        <label htmlFor="isim">
-          <input
-            id="isim"
-            name="isim"
-            placeholder="Adınız Soyadınız"
-            value={form.isim}
-            onChange={handleChange}
+    <div className="order-page">
+      <header className="header">
+        <div className="header__hero">
+          <img
+            src="/images/iteration-1-images/logo.svg"
+            alt="Teknolojik Yemekler"
+            className="header__logo"
           />
-        </label>
-        {errors.isim && <p style={{ color: 'red' }}>{errors.isim}</p>}
+          <nav className="header__nav">
+            <Link to="/">Anasayfa</Link>
+            <span> - </span>
+            <Link to="/order" className="header__nav-active">
+              Sipariş Oluştur
+            </Link>
+          </nav>
+        </div>
+      </header>
 
-        <h3>Sipariş Notu</h3>
-        <textarea
-          name="not"
-          placeholder="Siparişine eklemek istediğin bir not var mı?"
-          value={form.not}
-          onChange={handleChange}
-        />
+      <main className="order-content">
+        <div className="order-content__inner">
+          <section className="pizza-info">
+            <h2 className="pizza-info__title">Position Absolute Acı Pizza</h2>
+            <div className="pizza-info__row">
+              <span className="pizza-info__price">85.50₺</span>
+              <div className="pizza-info__rating">
+                <span>4.9</span>
+                <span>(200)</span>
+              </div>
+            </div>
+            <p className="pizza-info__desc">
+              Frontent Dev olarak hala position:absolute kullanıyorsan bu çok
+              acı pizza tam sana göre. Pizza, domates, peynir ve genellikle
+              çeşitli diğer malzemelerle kaplanmış, daha sonra geleneksel olarak
+              odun ateşinde bir fırında yüksek sıcaklıkta pişirilen, genellikle
+              yuvarlak, düzleştirilmiş mayalı buğday bazlı hamurdan oluşan
+              İtalyan kökenli lezzetli bir yemektir. Küçük bir pizzaya bazen
+              pizzetta denir.
+            </p>
+          </section>
 
-        <br />
-        <br />
-        <button type="submit" disabled={!isValid}>
-          Sipariş Ver
-        </button>
+          <form onSubmit={handleSubmit} className="order-form">
+            <div className="order-form__selection">
+              <div className="order-form__group">
+                <h3 className="order-form__label">
+                  Boyut Seç <span className="required">*</span>
+                </h3>
+                {errors.boyut && <p style={{ color: 'red' }}>{errors.boyut}</p>}
+                <div className="order-form__radio-list">
+                  {['Küçük', 'Orta', 'Büyük'].map((boyutSecimi) => (
+                    <label key={boyutSecimi} className="order-form__radio-item">
+                      <input
+                        type="radio"
+                        name="boyut"
+                        value={boyutSecimi}
+                        checked={form.boyut === boyutSecimi}
+                        onChange={handleChange}
+                      />
+                      <span className="radio-custom">{boyutSecimi}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
 
-        {apiError && <p style={{ color: 'red' }}>{apiError}</p>}
-      </form>
+              <div className="order-form__group">
+                <h3 className="order-form__label">
+                  Hamur Seç <span className="required">*</span>
+                </h3>
+                {errors.hamur && <p style={{ color: 'red' }}>{errors.hamur}</p>}
+                <select name="hamur" onChange={handleChange} value={form.hamur}>
+                  <option value="">Hamur Kalınlığı</option>
+                  <option value="ince">İnce</option>
+                  <option value="kalın">Kalın</option>
+                </select>
+              </div>
+            </div>
+
+            <section className="order-form__section">
+              <h3 className="order-form__label">Ek Malzemeler</h3>
+              {errors.malzemeler && (
+                <p style={{ color: 'red' }}>{errors.malzemeler}</p>
+              )}
+              <p className="order-form__subtext">
+                En fazla 10 malzeme seçebilirsiniz. 5₺
+              </p>
+              <div className="order-form__grid">
+                {malzemelerList.map((malzeme) => (
+                  <Checkbox
+                    key={malzeme}
+                    label={malzeme}
+                    value={malzeme}
+                    checked={form.malzemeler.includes(malzeme)}
+                    onChange={handleCheckbox}
+                  />
+                ))}
+              </div>
+            </section>
+
+            <section className="order-form__section">
+              <h3 className="order-form__label">Ad Soyad</h3>
+              <input
+                name="isim"
+                className="order-form__input"
+                placeholder="Adınız Soyadınız"
+                value={form.isim}
+                onChange={handleChange}
+              />
+              {errors.isim && <p style={{ color: 'red' }}>{errors.isim}</p>}
+
+              <h3 className="order-form__label" style={{ marginTop: '20px' }}>
+                Sipariş Notu
+              </h3>
+              <textarea
+                name="not"
+                className="order-form__textarea"
+                placeholder="Siparişine eklemek istediğin bir not var mı?"
+                value={form.not}
+                onChange={handleChange}
+              />
+            </section>
+
+            <hr className="order-form__divider" />
+
+            <div className="order-form__footer">
+              <div className="order-form__counter">
+                <button
+                  type="button"
+                  onClick={() => adet > 1 && setAdet(adet - 1)}
+                >
+                  -
+                </button>
+                <div className="order-form__counter-value">{adet}</div>
+                <button type="button" onClick={() => setAdet(adet + 1)}>
+                  +
+                </button>
+              </div>
+
+              <div className="order-form__summary">
+                <h4 className="summary-title">Sipariş Toplamı</h4>
+                <div className="summary-row">
+                  <span>Seçimler</span>
+                  <span>{(toplamMalzemeFiyati * adet).toFixed(2)}₺</span>
+                </div>
+                <div className="summary-row total">
+                  <span>Toplam</span>
+                  <span>{toplamFiyat.toFixed(2)}₺</span>
+                </div>
+                <button
+                  type="submit"
+                  className="order-form__submit"
+                  disabled={!isValid}
+                >
+                  SİPARİŞ VER
+                </button>
+              </div>
+            </div>
+            {apiError && <p className="error-msg">{apiError}</p>}
+          </form>
+        </div>
+      </main>
     </div>
   );
 }
