@@ -1,5 +1,5 @@
 import React from 'react';
-import './OrderSuccessPage.css';
+import '../styles/OrderSuccessPage.css';
 
 function OrderSuccessPage(props) {
   const { orderResponse } = props;
@@ -29,6 +29,7 @@ function OrderSuccessPage(props) {
         <div className="success-pizza-name">Position Absolute Acı Pizza</div>
 
         <div className="success-box">
+          <div>Adet: <strong className='success-box-text'>{orderResponse.pizzaAdet}</strong></div>
           <div>Boyut: <strong className='success-box-text'>{orderResponse.boyut}</strong></div>
           <div>Hamur: <strong className='success-box-text'>{orderResponse.hamur}</strong></div>
           <div>Ek Malzemeler: <strong className='success-box-text'>{orderResponse.malzemeler?.join(', ')}</strong></div>

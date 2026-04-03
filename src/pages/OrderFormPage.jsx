@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Checkbox from '../components/Checkbox';
 import axios from 'axios';
 import { useHistory, Link } from 'react-router-dom';
-import './OrderFormPage.css';
+import '../styles/OrderFormPage.css';
 
 const malzemelerList = [
   'Pepperoni',
@@ -121,6 +121,7 @@ export default function OrderFormPage(props) {
       pizzaAdı: "Position Absolute Acı Pizza",
       malzemeUcreti: (toplamMalzemeFiyati * adet),
       toplamFiyat: toplamFiyat,
+      pizzaAdet: adet,
     };
 
     axios
@@ -148,7 +149,7 @@ export default function OrderFormPage(props) {
   return (
     <div className="order-page">
       <div className="upper-section">
-        <header className="header">
+        <header className="header-order">
           <div className="header__hero">
             <img src="/images/iteration-1-images/logo.svg" alt="Logo" className="header__logo" />
           </div>
@@ -214,18 +215,21 @@ export default function OrderFormPage(props) {
 
             <section className="order-form__section">
               <h3 className="order-form__label">Ek Malzemeler</h3>
+
               {errors.malzemeler && <p className="error-message">{errors.malzemeler}</p>}
               <p className="order-form__subtext">En fazla 10 malzeme seçebilirsiniz. 5₺</p>
+
               <div className="order-form__grid">
                 {malzemelerList.map((malzeme) => (
-                  <label key={malzeme} className="container-checkbox">
-                    {malzeme}
-                    <input type="checkbox" value={malzeme} checked={form.malzemeler.includes(malzeme)} onChange={handleCheckbox} />
-                    <span className="checkmark-checkbox"></span>
-                  </label>
+                  <Checkbox
+                    key={malzeme}
+                    label={malzeme}
+                    value={malzeme}
+                    checked={form.malzemeler.includes(malzeme)}
+                    onChange={handleCheckbox}
+                  />
                 ))}
               </div>
-
             </section>
 
             <section className="order-form__section">
@@ -253,6 +257,8 @@ export default function OrderFormPage(props) {
             </section>
 
             <hr className="order-form__divider" />
+
+            {apiError && <p className="error-message">{apiError}</p>}
 
             <div className="order-form__footer">
               <div className="order-form__counter">

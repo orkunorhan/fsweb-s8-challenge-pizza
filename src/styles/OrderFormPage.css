@@ -31,7 +31,7 @@
   padding: 0 20px;
 }
 
-.header {
+.header-order {
   background-color: #ce2829;
   width: 100%;
   display: flex;
@@ -252,6 +252,7 @@
   justify-content: space-between;
   align-items: flex-start;
   gap: 20px;
+  margin-top: 2rem;
 }
 
 .order-form__counter {
@@ -307,6 +308,10 @@
   border: none;
   font-weight: 700;
   cursor: pointer;
+}
+
+.order-form__submit:disabled {
+  cursor: default;
 }
 
 .required {
