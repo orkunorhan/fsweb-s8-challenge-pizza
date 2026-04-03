@@ -231,7 +231,7 @@
 /* Inputs & Textarea */
 .order-form__input,
 .order-form__textarea {
-  width: 95%;
+  width: 100%;
   padding: 15px 15px;
   background-color: #faf7f2;
   border: none;
