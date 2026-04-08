@@ -128,7 +128,7 @@ export default function OrderFormPage(props) {
       .post('https://reqres.in/api/pizza', orderData, {
         //reqres-free-v1
         headers: {
-          'x-api-key': 'reqres-free-v1',
+          'x-api-key': import.meta.env.VITE_API_KEY,
         },
       })
       .then((response) => {
@@ -151,12 +151,12 @@ export default function OrderFormPage(props) {
       <div className="upper-section">
         <header className="header-order">
           <div className="header__hero">
-            <img src="/images/iteration-1-images/logo.svg" alt="Logo" className="header__logo" />
+            <img src="/iteration-1-images/logo.svg" alt="Logo" className="header__logo" />
           </div>
         </header>
 
         <div className="banner-container">
-          <img src="/images/iteration-2-images/pictures/form-banner.png" alt="Banner" className="banner-img" />
+          <img src="/iteration-2-images/pictures/form-banner.png" alt="Banner" className="banner-img" />
         </div>
 
         <div className="content-container">

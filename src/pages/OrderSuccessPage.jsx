@@ -15,7 +15,7 @@ function OrderSuccessPage(props) {
   return (
     <div className="success-container">
       <img
-        src="/images/iteration-1-images/logo.svg"
+        src="/iteration-1-images/logo.svg"
         alt="Teknolojik Yemekler"
         className="success-logo"
       />

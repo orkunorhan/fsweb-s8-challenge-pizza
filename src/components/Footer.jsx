@@ -8,21 +8,21 @@ export default function Footer() {
                 <div className="footer__top">
 
                     <div className="footer__contact">
-                        <img src="/images/iteration-2-images/footer/logo-footer.svg" className="footer__logo" />
+                        <img src="/iteration-2-images/footer/logo-footer.svg" className="footer__logo" />
 
                         <ul className="footer__contact-list">
                             <li>
-                                <img src="images/iteration-2-images/footer/icons/icon-1.png" />
+                                <img src="/iteration-2-images/footer/icons/icon-1.png" />
                                 <span>341 Londonderry Road,<br />Istanbul Türkiye</span>
                             </li>
 
                             <li>
-                                <img src="images/iteration-2-images/footer/icons/icon-3.png" />
+                                <img src="/iteration-2-images/footer/icons/icon-3.png" />
                                 <span>aciktim@teknolojikyemekler.com</span>
                             </li>
 
                             <li>
-                                <img src="images/iteration-2-images/footer/icons/icon-2.png" />
+                                <img src="/iteration-2-images/footer/icons/icon-2.png" />
                                 <span>+90 216 123 45 67</span>
                             </li>
                         </ul>
@@ -45,12 +45,12 @@ export default function Footer() {
                         <h3 className="footer__title">Instagram</h3>
 
                         <ul className="footer__grid">
-                            <li><img src="/images/iteration-2-images/footer/insta/li-0.png" /></li>
-                            <li><img src="/images/iteration-2-images/footer/insta/li-1.png" /></li>
-                            <li><img src="/images/iteration-2-images/footer/insta/li-2.png" /></li>
-                            <li><img src="/images/iteration-2-images/footer/insta/li-3.png" /></li>
-                            <li><img src="/images/iteration-2-images/footer/insta/li-4.png" /></li>
-                            <li><img src="/images/iteration-2-images/footer/insta/li-5.png" /></li>
+                            <li><img src="/iteration-2-images/footer/insta/li-0.png" /></li>
+                            <li><img src="/iteration-2-images/footer/insta/li-1.png" /></li>
+                            <li><img src="/iteration-2-images/footer/insta/li-2.png" /></li>
+                            <li><img src="/iteration-2-images/footer/insta/li-3.png" /></li>
+                            <li><img src="/iteration-2-images/footer/insta/li-4.png" /></li>
+                            <li><img src="/iteration-2-images/footer/insta/li-5.png" /></li>
                         </ul>
                     </div>
 
